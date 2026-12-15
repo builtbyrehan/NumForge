@@ -1,0 +1,22 @@
+problem,method,source,median_time_s
+x^3 - 2x - 5,bisection,numforge,3.7495000015042024e-05
+x^3 - 2x - 5,newton,numforge,2.907650002725859e-05
+x^3 - 2x - 5,secant,numforge,3.5282499993627425e-05
+x^3 - 2x - 5,fixed_point,numforge,5.3676000106861466e-05
+x^3 - 2x - 5,brentq,scipy,2.426899993679399e-05
+x^3 - 2x - 5,scipy.newton,scipy,0.00031994049993500084
+x^3 - 2x - 5,scipy.secant,scipy,0.00038343349990555
+cos(x) - x,bisection,numforge,5.4614999953628285e-05
+cos(x) - x,newton,numforge,2.769999991869554e-05
+cos(x) - x,secant,numforge,3.4518999996180355e-05
+cos(x) - x,fixed_point,numforge,0.0002205385000024762
+cos(x) - x,brentq,scipy,2.8076000035071047e-05
+cos(x) - x,scipy.newton,scipy,0.00021002699998007301
+cos(x) - x,scipy.secant,scipy,0.0003474110000070141
+x*exp(x) - 1,bisection,numforge,6.101650001255621e-05
+x*exp(x) - 1,newton,numforge,3.4655500030567055e-05
+x*exp(x) - 1,secant,numforge,4.778449999776058e-05
+x*exp(x) - 1,fixed_point,numforge,0.00015887799997926777
+x*exp(x) - 1,brentq,scipy,4.2784999891409825e-05
+x*exp(x) - 1,scipy.newton,scipy,0.0003213094998955057
+x*exp(x) - 1,scipy.secant,scipy,0.00039267399995424057
