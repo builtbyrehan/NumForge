@@ -1,6 +1,6 @@
-# NumForge — Module 1: Numerical Root Finding
+# NumForge: From-Scratch Implementation and Validation of Numerical Root-Finding Algorithms
 
-*A validated study of four root-finding methods implemented from scratch*
+*A validated study of four root-finding methods implemented from scratch in Python*
 
 ---
 
@@ -34,7 +34,7 @@ and scientific modeling. Standard libraries (scipy.optimize) provide
 production-grade implementations, but their abstractions obscure the
 mathematical mechanisms that determine accuracy, convergence, and cost.
 
-This module reconstructs four canonical root-finding algorithms from first
+This project reconstructs four canonical root-finding algorithms from first
 principles, validates their correctness against trusted baselines, and
 measures the accuracy-cost trade-offs empirically. The goal is not to
 outperform SciPy but to demonstrate the numerical-analysis principles behind
@@ -149,7 +149,7 @@ Three independent verification layers:
 
 ### 5.1 Validation against SciPy
 
-| Problem | Method | Our iter | SciPy iter | |delta root| |
+| Problem | Method | Our iter | SciPy iter | abs delta root |
 |---|---|---|---|---|
 | x^3 - 2x - 5 | bisection / brentq | 39 | 7 | 1.12e-12 |
 | x^3 - 2x - 5 | newton / scipy.newton | 5 | 6 | 2.09e-14 |
@@ -187,9 +187,10 @@ iterate sits at the machine-precision floor of sqrt(2) (~2.22e-16) — no
 further improvement is representable in IEEE-754 double precision.
 
 **Secant golden-ratio order.** Empirical per-iteration orders
-log(|e_{k+1}|/|e_k|) / log(|e_k|/|e_{k-1}|) oscillate around phi ~ 1.618
-(the observed estimates 1.26, 1.80, 1.53 are consistent with the
-finite-iteration nature of the measurement).
+log(|e_{k+1}|/|e_k|) / log(|e_k|/|e_{k-1}|) oscillate around phi ~ 1.618.
+The last estimate (~1.53) is approaching phi from below; the earlier
+estimates (~1.26, ~1.80) reflect the small number of iterations before the
+machine floor is reached.
 
 **Fixed-point convergence rate.** For g(x) = (2x + 5)^(1/3), the observed
 iteration rate matches theoretical |g'(x*)| = 0.151959 to three decimal
@@ -224,7 +225,7 @@ model cost = iterations * per-iteration cost independently of f.
 
 1. **Bisection is unconditionally reliable but slow** (~40 iterations to
    reach 1e-12). Its guarantee — convergence from any valid bracket — is not
-   shared by any other method in this module.
+   shared by any other method in this study.
 
 2. **Newton's quadratic convergence is real and measurable.** The observed
    error-squaring ratio |e_k|^2 / |e_{k+1}| ~ 2.83 matches the theoretical
@@ -262,15 +263,15 @@ model cost = iterations * per-iteration cost independently of f.
 
 ## 7. Limitations
 
-- **Scalar problems only.** The current module addresses f: R -> R. Vector
+- **Scalar problems only.** This project addresses f: R -> R. Vector
   root-finding (F: R^n -> R^n) requires linear solves at each Newton step —
-  the subject of a follow-on module.
+  a natural extension of this work.
 - **No globalization strategies.** Newton and secant are implemented without
   line-search, damping, or trust-region safeguards. They are known to fail
   on difficult initializations; the failures are *detected*, not *fixed*.
-- **Timing measurements are Colab-session-specific.** Absolute microsecond
-  values vary across sessions; only *relative ratios within a session* are
-  meaningful.
+- **Timing measurements are session-specific.** Absolute microsecond
+  values vary across Colab sessions and machines; only *relative ratios
+  within a session* are meaningful.
 - **The SciPy Newton/Secant baselines used root_scalar.** This is the
   user-facing API and produces the observed ~10x overhead; a direct
   scipy.optimize.newton comparison would be a more apples-to-apples test of
@@ -280,17 +281,13 @@ model cost = iterations * per-iteration cost independently of f.
 
 ---
 
-## 8. Future Work
+## 8. Possible Extensions
 
-- **Module 2 — Integration & Differentiation:** Riemann sums, trapezoidal
-  rule, Simpson's rule; forward/backward/central differences; log-log
-  convergence-order experiments.
-- **Module 6 — Performance Engineering:** vectorized NumPy, Numba @njit,
-  and optional C++ implementations benchmarked against SciPy. The
-  accuracy-performance trade-off study the original problem statement
-  envisioned.
-- **Globalized Newton** with line-search / trust-region extension.
-- **Vector root-finding** using the linear-algebra module.
+- **Vector root-finding** — extending the methods to `F: R^n -> R^n` via linear solves at each Newton step.
+- **Globalized Newton** — line-search / trust-region safeguards for difficult initializations.
+- **Numerical integration & differentiation** — Riemann sums, trapezoidal rule, Simpson's rule, and finite differences as natural follow-up topics.
+- **Performance engineering** — vectorized NumPy, Numba `@njit`, and optional C++ implementations benchmarked against SciPy.
+- **Adaptive step control** — e.g., embedded RK45-style adaptivity for ODEs, or adaptive tolerance for scalar methods.
 
 ---
 
@@ -309,10 +306,14 @@ All experiments run in a single Google Colab notebook. To reproduce:
 Random seed fixed at 42. All CSV outputs saved under results/. All tests
 verified in a fresh Colab runtime.
 
+**Environment used for the reported results:**
+- **Colab:** Python 3.13.18, NumPy 2.4.6, SciPy 1.16.3, SymPy 1.14.0, pytest 9.2.0
+- **Local (Windows):** Python 3.14.3, pytest 9.1.1 — all 30 tests pass
+
 **Summary statistics from the final run:**
 
-    SciPy validation        : 12/12 PASS  (|delta root| <= 1.12e-12)
-    SymPy verification      : exact root matches Newton to |delta| = 0
+    SciPy validation        : 12/12 PASS  (abs delta root <= 1.12e-12)
+    SymPy verification      : exact root matches Newton to abs delta = 0
     pytest suite            : 30/30 PASS  (0.25 s)
     Performance benchmark   : bisection/brentq = 1.61x; newton/root_scalar = 0.11x
 
@@ -326,3 +327,7 @@ verified in a fresh Colab runtime.
 4. Press, W. H., Teukolsky, S. A., Vetterling, W. T., & Flannery, B. P. *Numerical Recipes* (3rd ed.). Cambridge University Press, 2007.
 5. Higham, N. J. *Accuracy and Stability of Numerical Algorithms* (2nd ed.). SIAM, 2002.
 6. Golub, G. H. & Van Loan, C. F. *Matrix Computations* (4th ed.). Johns Hopkins University Press, 2013.
+
+---
+
+*NumForge — Muhammad Rehan ([@builtbyrehan](https://github.com/builtbyrehan)) · [github.com/builtbyrehan/NumForge](https://github.com/builtbyrehan/NumForge) · Released under the MIT License.*

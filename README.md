@@ -441,7 +441,7 @@ NumForge/
 ├── conftest.py                                ← pytest path configuration
 ├── .gitignore
 ├── documentation/
-│   └── README.md                      ← 328-line research-style report
+│   └── NumForge_Report.md                      ← 328-line research-style report
 ├── numforge/
 │   ├── __init__.py
 │   ├── root_finding.py                        ← Result dataclass + 4 algorithms
