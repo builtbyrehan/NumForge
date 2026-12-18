@@ -10,7 +10,7 @@
 [![Python](https://img.shields.io/badge/Python-3.13%2B-blue?logo=python&logoColor=white)](https://www.python.org/)
 [![Tests](https://img.shields.io/badge/pytest-30%2F30%20passing-brightgreen?logo=pytest&logoColor=white)](tests/test_root_finding.py)
 [![SciPy Validated](https://img.shields.io/badge/SciPy-12%2F12%20agree%20%3C%201e--12-success?logo=scipy&logoColor=white)](results/scipy_baseline.csv)
-[![SymPy Verified](https://img.shields.io/badge/SymPy-verified%20%7C%CE%94%7C%20%3D%200-success)](documentation/README.md)
+[![SymPy Verified](https://img.shields.io/badge/SymPy-verified%20%7C%CE%94%7C%20%3D%200-success)](documentation/NumForge_Report.md)
 [![License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 **A rigorous, from-scratch study of bisection, Newton–Raphson, secant, and fixed-point iteration — mathematically derived, independently validated, and benchmarked against SciPy.**
@@ -328,7 +328,7 @@ flowchart LR
     B --> C[Result dataclass<br/>root · iterations · converged · stop_reason · history]
     C --> D[validate vs SciPy / SymPy]
     D --> E[CSV outputs<br/>error_analysis · scipy_baseline · benchmark_results]
-    E --> F[report<br/>README.md · README · visualizations]
+    E --> F[report<br/>NumForge_Report.md · README · visualizations]
 ```
 
 ---
