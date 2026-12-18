@@ -1,7 +1,5 @@
 <div align="center">
-<div align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=28&duration=3000&pause=800&color=1F4E79&center=true&vCenter=true&width=700&lines=NumForge;From-Scratch+Numerical+Root+Finding;Mathematically+Derived+%7C+Validated+%7C+Benchmarked" alt="NumForge Typing Animation" />
-</div>
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=28&duration=3000&pause=800&color=1F4E79&center=true&vCenter=true&width=800&lines=NumForge;From-Scratch+Numerical+Root+Finding;Mathematically+Derived+%7C+Validated+%7C+Benchmarked" alt="NumForge Typing Animation" />
 
 # NumForge
 
