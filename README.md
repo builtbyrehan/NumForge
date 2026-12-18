@@ -1,4 +1,7 @@
 <div align="center">
+<div align="center">
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=28&duration=3000&pause=800&color=1F4E79&center=true&vCenter=true&width=700&lines=NumForge;From-Scratch+Numerical+Root+Finding;Mathematically+Derived+%7C+Validated+%7C+Benchmarked" alt="NumForge Typing Animation" />
+</div>
 
 # NumForge
 
@@ -7,7 +10,7 @@
 [![Python](https://img.shields.io/badge/Python-3.13%2B-blue?logo=python&logoColor=white)](https://www.python.org/)
 [![Tests](https://img.shields.io/badge/pytest-30%2F30%20passing-brightgreen?logo=pytest&logoColor=white)](tests/test_root_finding.py)
 [![SciPy Validated](https://img.shields.io/badge/SciPy-12%2F12%20agree%20%3C%201e--12-success?logo=scipy&logoColor=white)](results/scipy_baseline.csv)
-[![SymPy Verified](https://img.shields.io/badge/SymPy-verified%20%7C%CE%94%7C%20%3D%200-success)](documentation/Module1_Report.md)
+[![SymPy Verified](https://img.shields.io/badge/SymPy-verified%20%7C%CE%94%7C%20%3D%200-success)](documentation/README.md)
 [![License](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 **A rigorous, from-scratch study of bisection, Newton–Raphson, secant, and fixed-point iteration — mathematically derived, independently validated, and benchmarked against SciPy.**
@@ -325,7 +328,7 @@ flowchart LR
     B --> C[Result dataclass<br/>root · iterations · converged · stop_reason · history]
     C --> D[validate vs SciPy / SymPy]
     D --> E[CSV outputs<br/>error_analysis · scipy_baseline · benchmark_results]
-    E --> F[report<br/>Module1_Report.md · README · visualizations]
+    E --> F[report<br/>README.md · README · visualizations]
 ```
 
 ---
@@ -438,7 +441,7 @@ NumForge/
 ├── conftest.py                                ← pytest path configuration
 ├── .gitignore
 ├── documentation/
-│   └── Module1_Report.md                      ← 328-line research-style report
+│   └── README.md                      ← 328-line research-style report
 ├── numforge/
 │   ├── __init__.py
 │   ├── root_finding.py                        ← Result dataclass + 4 algorithms
